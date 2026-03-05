@@ -1,0 +1,500 @@
+   53  make test_week3
+   54  make test_week3
+   55  make test_week3
+   56  make test_week3
+   57  make test_week3
+   58  make test_week3
+   59  make test_week3
+   60  make test_week3
+   61  make test_week3
+   62  make test_week3
+   63  make test_week3
+   64  make test_week3
+   65  make test_week3
+   66  make test_week3
+   67  make test_week3
+   68  git add .
+   69  git commit -m "Finished week 3"
+   70  git push -u origin main
+   71  git push
+   72  # disable VS Code askpass for this session
+   73  unset GIT_ASKPASS
+   74  unset SSH_ASKPASS
+   75  # also tell git not to use vscode's credential helper
+   76  git config --global --unset credential.helper 2>/dev/null || true
+   77  git config --global credential.helper store
+   78  git add .
+   79  git commit -m "Finished week 3"
+   80  git push
+   81  git push
+   82  git push
+   83  git push
+   84  git remote -v
+   85  git remote set-url origin git@github.com:cs429-sp2026/ci-lab-mayank-jain632.git
+   86  ssh -T git@github.com
+   87  git push
+   88  git remote set-url origin https://github.com/cs429-sp2026/ci-lab-mayank-jain632.git
+   89  git remote -v
+   90  unset GIT_ASKPASS
+   91  unset SSH_ASKPASS
+   92  git config --global --unset credential.helper 2>/dev/null || true
+   93  git config --global credential.helper store
+   94  git push -u origin
+   95  git push
+   96  git push
+   97  make test_hashtable
+   98  make test_hashtable
+   99  make test_hashtable
+  100  make test_hashtable
+  101  make test_hashtable
+  102  make test_hashtable
+  103  make clean
+  104  make CFLAGS="-g -O0 -fsanitize=address -fno-omit-frame-pointer" test_hashtable
+  105  ./bin/ht_test
+  106  gdb --args ./bin/ht_test
+  107  make -n test_hashtable
+  108  make CFLAGS="-g -O0" test_hashtable
+  109  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  110  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  111  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  112  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  113  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  114  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  115  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  116  make clean
+  117  make all
+  118  make CFLAGS="-g -O0 -Iinclude -Iinclude/ci" test_hashtable
+  119  make test_hashtable
+  120  make test_week2
+  121  make clean
+  122  make all
+  123  make test_week2
+  124  make test_week3
+  125  ./bin/ci -i testcases/week4/b.eq_err.s > my.out 2> my.err
+  126  echo "STDOUT:"
+  127  cat my.out
+  128  echo
+  129  echo "STDERR:"
+  130  cat my.err
+  131  ./bin/ci -i testcases/week4/b.eq_err.s > my.out 2> my.err && diff -u testcases/week4/expected/b.eq_err.out my.out && diff -u testcases/week4/expected/b.eq_err.err my.err
+  132  diff -u testcases/week4/expected/b.eq_err.out my.out
+  133  diff -u testcases/week4/expected/b.eq_err.err my.err
+  134  diff -u testcases/week4/expected/b.eq_err.out my.out
+  135  diff -u testcases/week4/expected/b.eq_err.err my.err
+  136  ls testcases/week4/expected | grep b.eq_err
+  137  echo "STDOUT:"
+  138  cat my.out
+  139  echo
+  140  echo "STDERR:"
+  141  cat my.err
+  142  make clear
+  143  make all
+  144  make test_all
+  145  make test_week4
+  146  make all
+  147  gdb --args ./bin/ci -i testcases/week4/ret.s
+  148  ./bin/ci -i testcases/week4/ret.s > my_output.txt 2>&1
+  149  echo $? > my_exitcode.txt
+  150  ./ci_reference -i testcases/week4/ret.s > ref_output.txt 2>&1
+  151  echo $? > ref_exitcode.txt
+  152  diff -u ref_output.txt my_output.txt
+  153  diff my_exitcode.txt ref_exitcode.txt
+  154  make test_week4
+  155  t=testcases/week4/b.eq_err.s
+  156  ./ci_reference -i "$t" -o ref.out
+  157  ./bin/ci       -i "$t" -o ci.out
+  158  diff -u ref.out ci.out | sed -n '1,120p'
+  159  make clear
+  160  make all
+  161  make test_week4
+  162  t=testcases/week4/call_err2.s
+  163  ./ci_reference -i "$t" -o ref.out
+  164  ./bin/ci       -i "$t" -o ci.out
+  165  diff -u ref.out ci.out | sed -n '1,120p'
+  166  make test_week4
+  167  make all
+  168  make clean
+  169  make all
+  170  make clean
+  171  make all
+  172  make clean
+  173  make all
+  174  make test_week4
+  175  gdb --args ./bin/ci -i testcases/week4/b_err.s -o ci.out
+  176  bash -x ./run_tests.sh week4 2>&1 | tail -200
+  177  make all
+  178  make all
+  179  make test_week4
+  180  make all
+  181  make clean
+  182  make all
+  183  make test_week4
+  184  ./bin/ci -l testcases/week4/branch_taken.s
+  185  make clear
+  186  make all
+  187  make test_week4
+  188  make clear
+  189  make all
+  190  make test_week4
+  191  gdb --args ./bin/ci -i testcases/week4/branch_taken.s -o ci.out
+  192  inside gdb:
+  193  make all
+  194  make all
+  195  make test_week4
+  196  git add .
+  197  git commit -m "finished week 4"
+  198  git push -u origin main
+  199  make all
+  200  make all
+  201  make test_week4
+  202  t=testcases/week4/ret2.s
+  203  ./ci_reference -i "$t" -o ref.out
+  204  ./bin/ci       -i "$t" -o ci.out
+  205  diff -u ref.out ci.out | sed -n '1,160p'
+  206  ./ci_reference -i "$t" -o ref.out
+  207  ./bin/ci       -i "$t" -o ci.out
+  208  diff -u ref.out ci.out | sed -n '1,160p'
+  209  make all
+  210  make all
+  211  make test_week4
+  212  make all
+  213  make all
+  214  make test_week4
+  215  make clear
+  216  make all
+  217  make all
+  218  make all
+  219  make all
+  220  make test_week4
+  221  make clean
+  222  make all
+  223  make test_week4
+  224  make clear
+  225  make all
+  226  make test_week4
+  227  git clone https://github.com/cs429-sp2026/mm-lab-mayank-jain632.git
+  228  ls
+  229  cd mm-lab-mayank-jain632
+  230  make heap_runner
+  231  make all
+  232  ./heap_runner
+  233  make clean
+  234  make all
+  235  ./heap_runner
+  236  make clean
+  237  make all
+  238  ./heap_reunner
+  239  ./heap_runner
+  240  make clean
+  241  make all
+  242  make clean
+  243  make all
+  244  ./heap_runner
+  245  make all
+  246  ./heap_runner
+  247  make clean
+  248  make all
+  249  ./heap_runner
+  250  make clean
+  251  make all
+  252  ./heap_runner
+  253  make all
+  254  ./runner
+  255  make clean
+  256  make all
+  257  ./heap_runner
+  258  gdb ./heap_runner
+  259  make clean
+  260  make all
+  261  ./runner
+  262  ./heap_runner
+  263  make runner
+  264  ./runner
+  265  ls traces
+  266  ./ runner -r traces/week1
+  267  ./runner -r traces/week1
+  268  ./runner -r traces/week1/oom_easy.rep
+  269  ./runner -r traces/week1/*.rep
+  270  ./runner -r traces/short*-bal.rep
+  271  ./runner -r traces/short1-bal.rep
+  272  ./runner -r traces/week1/short1-bal.rep
+  273  ./runner -r traces/week1/short1.rep
+  274  ./runner -r traces/week1/short2-bal.rep
+  275  ./runner -r traces/week1/short2.rep
+  276  git add .
+  277  git commit -m "week1 finished"
+  278  git push -u origin main
+  279  ./bump_test
+  280  ./bump_test
+  281  python3 driver.py
+  282  ~./runner -r traces/week2/**/*.rep
+  283  ./runner -r traces/week2/**/*.rep
+  284  ./runner -r traces/week2/basic/*.rep
+  285  ./runner -r traces/week2/evil/add_rand.rep
+  286  git add .
+  287  git commit -m "finished week 2"
+  288  git push
+  289  make all
+  290  git add .
+  291  git commit -m "week2-attempt2"
+  292  git push
+  293  make all
+  294  ./runner -r traces/week2/basic/amptjp-bal.rep
+  295  make all
+  296  make all
+  297  ./runner -r traces/week2/**/*.rep
+  298  ./runner -r traces/week2/evil/add_rand.rep
+  299  git add .
+  300  git commit -m "try"
+  301  git push
+  302  ./runner -r traces/week2/basic/*.rep
+  303  ./runner -r traces/week2/complex/*.rep
+  304  ./runner -r traces/week2/evil/*.rep
+  305  ./runner -r traces/week2/evil/add_rand.rep
+  306  time ./runner -r traces/week2/evil/add_rand.rep
+  307  make all
+  308  ./runner -r traces/week2/basic/*.rep
+  309  y
+  310  ./runner -r traces/week2/basic/*.rep
+  311  make all
+  312  ./runner -r traces/week2/basic/*.rep
+  313  ./runner -r traces/week2/complex/*.rep
+  314  ./runner -r traces/week2/evil/*.rep
+  315  git add .
+  316  git commit -m "final i thikn"
+  317  git push
+  318  ./runner -r traces/week2/evil/add_rand.rep
+  319  ./runner -r traces/week2/evil/*.rep
+  320  ./runner -r traces/week2/evil/add_rand.rep
+  321  ./runner -r traces/week2/evil/long_inputs-bal.rep
+  322  ./runner -r traces/week2/evil/long_inputs.rep
+  323  git status
+  324  git add .
+  325  git commit -m "test"
+  326  git push
+  327  make all
+  328  ./runner -r traces/week2/basic/*.rep
+  329  make all
+  330  ./runner -r traces/week2/basic/*.rep
+  331  ./runner -r traces/week2/basic/
+  332  ./runner -r traces/week2/basic
+  333  ./runner -r traces/week2/basic/*.rep
+  334  ./runner -r traces/week2/basic/amptjp-bal.rep
+  335  python3 driver.py
+  336  make all
+  337  python3 driver.py
+  338  make all
+  339  make all
+  340  ./runner -r traces/week2/basic/binary.rep
+  341  make all
+  342  make runner
+  343  ./runner -r traces/week2/basic/binary.rep
+  344  python3 driver.py
+  345  make all
+  346  python3 driver.py
+  347  make all
+  348  python3 driver.py
+  349  make all
+  350  python3 driver.py
+  351  git add .
+  352  git commit -m "FINAL FINAL FINAL"
+  353  git push
+  354  make all
+  355  python3 driver.py
+  356  ssh -G utcs | egrep '^(hostname|user|port|proxyjump|identityfile) '
+  357  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test.git
+  358  ls
+  359  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test.git
+  360  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test.git
+  361  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test.git
+  362  quit
+  363  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test.git
+  364  ssh -T git@github.com
+  365  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test.git
+  366  ssh -T git@github.com
+  367  ssh-add -l
+  368  ssh -vvT git@github.com
+  369  ssh -T git@github.com
+  370  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test.git
+  371  ls
+  372  cd c_toolchain_profficiency_test
+  373  pwd
+  374  code .
+  375  quit
+  376  ssh quit
+  377  ssh
+  378  cd ~
+  379  ls
+  380  touch ~/.gdbinit
+  381  ls
+  382  ls -a
+  383  echo "set history save on" > ~/.gbdinit
+  384  nano ~/.gbdinit
+  385  touch ~/.gbdinit
+  386  ls
+  387  make all
+  388  make
+  389  make check
+  390  gdb mini_ci
+  391  make debug
+  392  make debug
+  393  make clean
+  394  make debug
+  395  gdb mini_co
+  396  gdb mini_ci
+  397  mini_ci err_ops.s
+  398  mini_ci testcases/err_ops.s
+  399  mini_ci_reference testcases/err_ops.s
+  400  make debug
+  401  make clean
+  402  make all
+  403  make 
+  404  mini_ci_reference testcases/err_ops.s
+  405  ~/.mini_ci_reference testcases/err_ops.s
+  406  ./mini_ci_reference testcases/err_ops.s
+  407  clear
+  408  make
+  409  make celan
+  410  make clean
+  411  make debug
+  412  mini_ci testcases/err_ops.s
+  413  gdb mini_ci
+  414  mini_ci_referenec testcases/basic_add.s
+  415  mini_ci_reference testcases/basic_add.s
+  416  mini_ci testcases/basic_add.s
+  417  make clean
+  418  make debug
+  419  gdb mini_ci
+  420  make check
+  421  make clean
+  422  make debug
+  423  gdb mini_ci
+  424  mini_ci testcases/err_ops2.s
+  425  mini_ci_reference testcases/err_ops2.s
+  426  chmod +x mini_ci_reference
+  427  mini_ci_reference testcases/err_ops2.s
+  428  make clean
+  429  clean
+  430  make debug
+  431  clear
+  432  gdb mini_ci
+  433  make clean
+  434  make check
+  435  make clean
+  436  make debug
+  437  clear
+  438  gdb mini_ci
+  439  make clean
+  440  make check
+  441  make clean
+  442  make debug
+  443  gdb mini_ci
+  444  make clean
+  445  make check
+  446  history
+  447  history > ./shell_logs.txt
+  448  gdb mini_ci
+  449  touch ./gdb_logs.txt
+  450  nano ./gdb_logs.txt
+  451  git add .
+  452  git commit -m "Finished"
+  453  git push
+  454  cd ..
+  455  ls
+  456  rm -rf c_toolchain_profficiency_test_b
+  457  ls
+  458  make check
+  459  touch ~/.gbdinit
+  460  echo "set history save on" > ~/.gbdinit
+  461  nano ~/.gbdinit
+  462  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test_b.git
+  463  touch ~/.gdbinit
+  464  echo "set history save on" > ~/.gdbinit
+  465  nano gbdinit
+  466  nano ~/'gdbinit
+  467  nano ~/.gdbinit
+  468  ls -la
+  469  nano ~/.gdbinit
+  470  git clone git@github.com:mayank-jain632/c_toolchain_profficiency_test_e.git
+  471  git remote -v
+  472  make trex
+  473  make spinosaurus
+  474  make raptor
+  475  make stego
+  476  cd bin
+  477  make stego
+  478  cd ..
+  479  make spinosaurus
+  480  make trex
+  481  make bronto
+  482  make trike
+  483  make trike
+  484  bin/orderlogs testcases/all_new
+  485  bin/orderlogs testcases/all_new.s
+  486  bin/orderlogs /u/mayankja/fall2025-a/testcases/all_new
+  487  make trike
+  488  git clone git@github.com:RishikKolpekwar/fall2025-a.git
+  489  ls
+  490  rm -rf fall2025-a
+  491  ls
+  492  git remote -v
+  493  make
+  494  make trex
+  495  make ptera
+  496  make spinosaurus
+  497  make trike
+  498  bin/orderlogs testcases/all_new
+  499  bin/orderlogs.o testcases/all_new
+  500  bin/orderlogs testcases/all_new.s
+  501  git remote -v
+  502  make trex
+  503  make raptor
+  504  bin/orderlogs testcases/all_new
+  505  bin/orderlogs -f testcases/all_new
+  506  gdb bin/orderlogs
+  507  make spinosauraus
+  508  make spinosaurus
+  509  make trike
+  510  gdb bin/orderlogs
+  511  make spinosaurus
+  512  make raptor
+  513  make spinosaurus
+  514  make stego
+  515  make spinosaurus
+  516  make trike
+  517  gdb bin/orderlogs
+  518  make spinosaurus
+  519  make raptor
+  520  make spinosaurus
+  521  make stego
+  522  gdb bin/orderlogs
+  523  make spinosaurus
+  524  make trike
+  525  gdb bin/orderlogs
+  526  make spinosaurus
+  527  make stego
+  528  make raptor
+  529  make stego
+  530  make spinosaurus
+  531  make trike
+  532  gdb bin/orderlogs
+  533  clear
+  534  git spinosaurus
+  535  git spinosauras
+  536  make spinosaurus
+  537  make stego
+  538  chmod +x mini_ci_reference
+  539  chmod +x ./ref_order
+  540  make stego
+  541  make spinosaurus
+  542  make trike
+  543  gdb bin/orderlogs
+  544  make spinosaurus
+  545  make stego
+  546  make spinosaurus
+  547  make trike
+  548  gdb bin/orderlogs
+  549  make spinosaurus
+  550  make stego
+  551  history
+  552  history > shell_logs.txt

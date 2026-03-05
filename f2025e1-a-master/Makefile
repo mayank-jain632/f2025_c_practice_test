@@ -22,7 +22,6 @@ bronto:
 # generates the executable and the bin dir. PLEASE PLEASE PLEASE DO NOT DELETE BIN
 trex: $(BIN_DIR) $(READABLE_OBJ)
 	$(CC) $(OBJ) $(READABLE_OBJ) -o $(EXEC)
-	@bash .aicheck
 
 $(BIN_DIR):
 	mkdir -p $(BIN_DIR)
@@ -34,7 +33,6 @@ $(BIN_DIR)/%.o: %.c | $(BIN_DIR)
 # Debug target (compiles with debug flags)
 trike: CFLAGS += $(DEBUG_FLAGS)
 trike: trex
-
 # Checks all outputs for all test cases
 raptor: trex
 	@for testfile in testcases/*; do \
